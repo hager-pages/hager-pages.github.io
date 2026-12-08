@@ -242,7 +242,7 @@ h2{font-family:"Amiri",serif;font-size:1.95rem;line-height:1.6;margin:.25em 0 .4
 <section data-s="5" id="finale">
   <div class="kick">المحطة الأخيرة · اللي ما اتقالش في الأغنية</div>
   <h2>الأغنية قالت جزء…<br>والباقي ما كانش محتاج أغنية</h2>
-  <p class="lead">لاحظتي الصوت هدى إزاي؟ ده مقصود. أغنية محمد سعيد كانت رفيقة الطريق كله، بس آخر حتة منه مش محتاجة صوت… محتاجة هدوء، وكلام يتقري على مهل، ويوصل من غير ما حد يزاحمه. <span class="whisper">وعلى فكرة، الأغنية دي مش صدفة إنها عجبتنا احنا الاتنين: هي بتوصف حاجة حقيقية، علاقة جميلة أخلاقها حلوة، فيها قرب مالوش علاقة بالمكان، وخوف على الزعل، وكلام عن حد واحد ما بيخلصش. عشان كده كل ما تتسمع، بتتسمع كأنها بتتقال من أول وجديد.</span></p>
+  <p class="lead">أغنية محمد سعيد كانت رفيقة الطريق كله، ولسه ماشية معانا لحد آخر سطر… والكلام اللي جاي يتقري على مهل، على نفس الصوت اللي مشي معاكي من أول محطة. <span class="whisper">وعلى فكرة، الأغنية دي مش صدفة إنها عجبتنا احنا الاتنين: هي بتوصف حاجة حقيقية، علاقة جميلة أخلاقها حلوة، فيها قرب مالوش علاقة بالمكان، وخوف على الزعل، وكلام عن حد واحد ما بيخلصش. عشان كده كل ما تتسمع، بتتسمع كأنها بتتقال من أول وجديد.</span></p>
   <p class="lead">والجزء اللي الأغنية ما قالتوش بسيط قوي: <span class="whisper">في حد وجوده في اليوم بيغيّر اليوم كله… قبل الكلام معاه الدنيا ماشية عادي، وبعده كل حاجة بتبقى أهدى وأحلى وأخف. وإنتي الحد ده. مش محتاجة تعملي حاجة، ولا تقولي حاجة، ولا تثبتي حاجة… وجودك لوحده كفاية، وهو ده اللي ما بيتقالش في أغاني، لأنه بيتحس بس.</span></p>
   <div class="roses reveal"><img src="assets/roses.jpg" alt="باقة ورد أصفر زاهية"></div>
   <p class="lead">وقبل ما نقفل… كلمتين كانوا مستنيين آخر الطريق عشان يتقالوا في مكانهم الصح: في عيون ما ينفعش يتقال عليها غير إنها جميلة، جميلة بجد، من النوع اللي بيهدّي القلب. وفي وقار وحياء بيخلوا صاحبتهم أجمل إنسانة في الدنيا كلها من غير ما تنطق بكلمة… <span class="whisper">وإنتي عارفة نفسك كويس، ومش محتاجة أشرح أكتر من كده.</span></p>
@@ -265,7 +265,7 @@ h2{font-family:"Amiri",serif;font-size:1.95rem;line-height:1.6;margin:.25em 0 .4
 </main>
 
 <script>
-var audio=document.getElementById('song'), fab=document.getElementById('fab'), fading=false, baseVol=0.9;
+var audio=document.getElementById('song'), fab=document.getElementById('fab'), baseVol=0.9;
 audio.volume=baseVol;
 document.getElementById('startBtn').addEventListener('click',function(){
   audio.play().catch(function(){});
@@ -280,15 +280,13 @@ fab.addEventListener('click',function(){
 });
 function go(i){var s=document.querySelectorAll('section')[i]; if(s) s.scrollIntoView({behavior:'smooth'});}
 function markDot(i){var d=document.querySelectorAll('#dots span'); d.forEach(function(x,j){x.classList.toggle('act',j<=i);});}
-/* scroll spy + finale fade */
+/* scroll spy */
 var secs=document.querySelectorAll('section');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
   if(e.isIntersecting){var i=[].indexOf.call(secs,e.target); markDot(i);
-    if(e.target.id==='finale'&&!fading){fading=true; fadeOut();}
     e.target.querySelectorAll('.reveal').forEach(function(r){r.classList.add('vis');});
   }});},{threshold:.25});
 secs.forEach(function(s){io.observe(s);});
-function fadeOut(){var t=setInterval(function(){ if(audio.volume>0.06){audio.volume=Math.max(0,audio.volume-0.05);} else {audio.pause(); fab.classList.add('paused'); clearInterval(t);} },220);}
 /* distance game */
 var dist=0;
 document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
